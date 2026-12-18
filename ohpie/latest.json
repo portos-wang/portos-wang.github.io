@@ -1,13 +1,21 @@
 {
-  "version": "0.22.0",
-  "date": "2026-12-16",
+  "version": "0.23.0",
+  "date": "2026-12-18",
   "notes": [
-    "Code mode 修复：适配 Pi 1.10 内核后沙箱自检恢复正常，脚本用 api() 查找工具，工具清单移入 codemode 提示段，说明更短、更省上下文。",
-    "慢启动的 MCP 服务器不再阻塞 codemode 脚本（首连期间自动等待其工具就绪，至多 1 分钟）；Windows 下经包装启动的 MCP 进程在应用退出后不再残留。",
-    "direct 暴露的 MCP 工具含供应商拒绝的参数名（如 $vectorSearch）时自动降级为脚本可调，不再导致该供应商的全部请求失败。",
-    "修复模型切换后扩展系统提示携带上一个模型的问题；「工具清单预算」默认值变为 0（工具声明改由 codemode 提示段承载），设置页说明同步更新。"
+    "自动 git 检查点的提交说明重写：每条自动提交的 message 直接列出本次真正变更的文件（新增/更新/删除 + 路径），git log 一眼即可区分连续检查点，不再是难以分辨的时间戳快照。",
+    "一行放不下时按「全路径 → 文件名 → +N more」逐级退化，中文按双列宽计保证 git log --oneline 不折行；正文保留最多 20 条完整路径。",
+    "subject 保留 chore(autocommit): 前缀与触发点名（turn-end / upload / artifact / file-change / manual），既有的 git 过滤习惯不受影响。"
   ],
   "releases": [
+    {
+      "version": "0.23.0",
+      "date": "2026-12-18",
+      "notes": [
+        "自动 git 检查点的提交说明重写：每条自动提交的 message 直接列出本次真正变更的文件（新增/更新/删除 + 路径），git log 一眼即可区分连续检查点，不再是难以分辨的时间戳快照。",
+        "一行放不下时按「全路径 → 文件名 → +N more」逐级退化，中文按双列宽计保证 git log --oneline 不折行；正文保留最多 20 条完整路径。",
+        "subject 保留 chore(autocommit): 前缀与触发点名（turn-end / upload / artifact / file-change / manual），既有的 git 过滤习惯不受影响。"
+      ]
+    },
     {
       "version": "0.22.0",
       "date": "2026-12-16",
