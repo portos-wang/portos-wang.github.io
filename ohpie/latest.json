@@ -1,12 +1,23 @@
 {
-  "version": "0.23.0",
-  "date": "2026-12-18",
+  "version": "0.24.0",
+  "date": "2026-12-24",
   "notes": [
-    "自动 git 检查点的提交说明重写：每条自动提交的 message 直接列出本次真正变更的文件（新增/更新/删除 + 路径），git log 一眼即可区分连续检查点，不再是难以分辨的时间戳快照。",
-    "一行放不下时按「全路径 → 文件名 → +N more」逐级退化，中文按双列宽计保证 git log --oneline 不折行；正文保留最多 20 条完整路径。",
-    "subject 保留 chore(autocommit): 前缀与触发点名（turn-end / upload / artifact / file-change / manual），既有的 git 过滤习惯不受影响。"
+    "回归 Pi 原生 MCP 驱动（退役 pi-mcp-adapter），主会话、子代理、连接测试与 OAuth 登录统一由 builtin:mcp 与 McpHost 托管，100% 离线随包并保留 scientific-figure-library 原生注册；老配置首次启动自动安全迁移。",
+    "新增统一 ohpie CLI（ohpie mcp / mcp import / skill / plugin），支持终端与 OhPie 内置终端直接安装管理 MCP 与 Skills，Windows 安装包自动注册用户级 PATH，命令行改完下轮对话自动生效。",
+    "精简移除易造成多格式拆分与代码漏改的「图表顺序」面板与重命名同步引擎，保留成果浏览、手稿图片过期提醒与维护型分析脚本体系，推荐语义化命名并按需交由 Agent 处理投稿编号。",
+    "为 git-autocommit 增加开发仓库护栏，永久跳过 OhPie 源码仓库与 worktree，避免开发测试期间误触发自动提交。"
   ],
   "releases": [
+    {
+      "version": "0.24.0",
+      "date": "2026-12-24",
+      "notes": [
+        "回归 Pi 原生 MCP 驱动（退役 pi-mcp-adapter），主会话、子代理、连接测试与 OAuth 登录统一由 builtin:mcp 与 McpHost 托管，100% 离线随包并保留 scientific-figure-library 原生注册；老配置首次启动自动安全迁移。",
+        "新增统一 ohpie CLI（ohpie mcp / mcp import / skill / plugin），支持终端与 OhPie 内置终端直接安装管理 MCP 与 Skills，Windows 安装包自动注册用户级 PATH，命令行改完下轮对话自动生效。",
+        "精简移除易造成多格式拆分与代码漏改的「图表顺序」面板与重命名同步引擎，保留成果浏览、手稿图片过期提醒与维护型分析脚本体系，推荐语义化命名并按需交由 Agent 处理投稿编号。",
+        "为 git-autocommit 增加开发仓库护栏，永久跳过 OhPie 源码仓库与 worktree，避免开发测试期间误触发自动提交。"
+      ]
+    },
     {
       "version": "0.23.0",
       "date": "2026-12-18",
