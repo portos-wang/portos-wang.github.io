@@ -1,13 +1,23 @@
 {
-  "version": "0.24.0",
-  "date": "2026-12-24",
+  "version": "0.25.0",
+  "date": "2026-12-25",
   "notes": [
-    "回归 Pi 原生 MCP 驱动（退役 pi-mcp-adapter），主会话、子代理、连接测试与 OAuth 登录统一由 builtin:mcp 与 McpHost 托管，100% 离线随包并保留 scientific-figure-library 原生注册；老配置首次启动自动安全迁移。",
-    "新增统一 ohpie CLI（ohpie mcp / mcp import / skill / plugin），支持终端与 OhPie 内置终端直接安装管理 MCP 与 Skills，Windows 安装包自动注册用户级 PATH，命令行改完下轮对话自动生效。",
-    "精简移除易造成多格式拆分与代码漏改的「图表顺序」面板与重命名同步引擎，保留成果浏览、手稿图片过期提醒与维护型分析脚本体系，推荐语义化命名并按需交由 Agent 处理投稿编号。",
-    "为 git-autocommit 增加开发仓库护栏，永久跳过 OhPie 源码仓库与 worktree，避免开发测试期间误触发自动提交。"
+    "协同升级 pi-web v0.25.0 与 Pi 内核 1.11.0：纳入 Next.js 双 preview manifest 轮换、子代理 shell 脱敏、终端防 PORT 泄露、KaTeX 0.19.1 安全升级、按需公式渲染、Markdown Diff 双栏块与 Windows Shell 响应提速。",
+    "全面加固 /api/ohpie/* 安全边界：为 drawio、artifacts、manuscript-figures、workspace、actions、extensions 全部补齐允许工作区校验与同源守卫；drawio 移除 cmd.exe 启动改用 explorer.exe；技能挂载/卸载严格防路径穿越。",
+    "桌面打包体积大幅瘦身：剔除运行时无用的 .next/**/*.nft.json、技能 __pycache__ 及未使用的 sharp / @napi-rs/canvas 原生二进制，解包体积由 ~827 MB 降至 ~438 MB（-47%），安装包首次降至 300 MB 以下。",
+    "前后端热路径与架构优化：全局 .ohpie 初始化改为进程级记忆化、工作区 git 脚手架改为异步非阻塞、4 个重型科研面板全面懒加载，并清理旧版 JSONL 分析死代码与解耦 OhPie 适配层。"
   ],
   "releases": [
+    {
+      "version": "0.25.0",
+      "date": "2026-12-25",
+      "notes": [
+        "协同升级 pi-web v0.25.0 与 Pi 内核 1.11.0：纳入 Next.js 双 preview manifest 轮换、子代理 shell 脱敏、终端防 PORT 泄露、KaTeX 0.19.1 安全升级、按需公式渲染、Markdown Diff 双栏块与 Windows Shell 响应提速。",
+        "全面加固 /api/ohpie/* 安全边界：为 drawio、artifacts、manuscript-figures、workspace、actions、extensions 全部补齐允许工作区校验与同源守卫；drawio 移除 cmd.exe 启动改用 explorer.exe；技能挂载/卸载严格防路径穿越。",
+        "桌面打包体积大幅瘦身：剔除运行时无用的 .next/**/*.nft.json、技能 __pycache__ 及未使用的 sharp / @napi-rs/canvas 原生二进制，解包体积由 ~827 MB 降至 ~438 MB（-47%），安装包首次降至 300 MB 以下。",
+        "前后端热路径与架构优化：全局 .ohpie 初始化改为进程级记忆化、工作区 git 脚手架改为异步非阻塞、4 个重型科研面板全面懒加载，并清理旧版 JSONL 分析死代码与解耦 OhPie 适配层。"
+      ]
+    },
     {
       "version": "0.24.0",
       "date": "2026-12-24",
