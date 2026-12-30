@@ -1,13 +1,23 @@
 {
-  "version": "0.25.0",
-  "date": "2026-12-25",
+  "version": "0.26.0",
+  "date": "2026-12-30",
   "notes": [
-    "协同升级 pi-web v0.25.0 与 Pi 内核 1.11.0：纳入 Next.js 双 preview manifest 轮换、子代理 shell 脱敏、终端防 PORT 泄露、KaTeX 0.19.1 安全升级、按需公式渲染、Markdown Diff 双栏块与 Windows Shell 响应提速。",
-    "全面加固 /api/ohpie/* 安全边界：为 drawio、artifacts、manuscript-figures、workspace、actions、extensions 全部补齐允许工作区校验与同源守卫；drawio 移除 cmd.exe 启动改用 explorer.exe；技能挂载/卸载严格防路径穿越。",
-    "桌面打包体积大幅瘦身：剔除运行时无用的 .next/**/*.nft.json、技能 __pycache__ 及未使用的 sharp / @napi-rs/canvas 原生二进制，解包体积由 ~827 MB 降至 ~438 MB（-47%），安装包首次降至 300 MB 以下。",
-    "前后端热路径与架构优化：全局 .ohpie 初始化改为进程级记忆化、工作区 git 脚手架改为异步非阻塞、4 个重型科研面板全面懒加载，并清理旧版 JSONL 分析死代码与解耦 OhPie 适配层。"
+    "内置 cns-figure-skill 与四步绘图链（ADR 0025）：nature-figure-craft 选型 → Python 直达 cns-figure-skill / R 可选科学图表库模板搜索 → nature-figure 统一终审 QA → Figure 1 机制示意图与 PPTX 专用渲染，内置 AGPL 字体替换为 TeX Gyre Heros 并全量锁定来源。",
+    "原生可编辑 PPTX：内置 MIT svgslide，SVG 图表 12–55 ms 转为可直接编辑的 DrawingML 形状/渐变/文本框（WPS 实测保真度最高），svgBlip 降为显式备选。",
+    "scientific-figure-library 自动种子注册与升级加固：首次启动写入全局 mcp.json（0600 锁定原子写入，缺失才补齐），设置页、CLI、会话与子代理共用同一份配置，已有自定义全部保留。",
+    "数据分析预置升级至 v29：执行前逐图提议 Python/R 语言、支持面板数覆盖，撤下十个过窄预置；另默认注入 PYTHONUTF8=1 修复 Windows 中文 UTF-8 崩溃，并新增提交前自动 typecheck/ESLint/Python 语法护栏。"
   ],
   "releases": [
+    {
+      "version": "0.26.0",
+      "date": "2026-12-30",
+      "notes": [
+        "内置 cns-figure-skill 与四步绘图链（ADR 0025）：nature-figure-craft 选型 → Python 直达 cns-figure-skill / R 可选科学图表库模板搜索 → nature-figure 统一终审 QA → Figure 1 机制示意图与 PPTX 专用渲染，内置 AGPL 字体替换为 TeX Gyre Heros 并全量锁定来源。",
+        "原生可编辑 PPTX：内置 MIT svgslide，SVG 图表 12–55 ms 转为可直接编辑的 DrawingML 形状/渐变/文本框（WPS 实测保真度最高），svgBlip 降为显式备选。",
+        "scientific-figure-library 自动种子注册与升级加固：首次启动写入全局 mcp.json（0600 锁定原子写入，缺失才补齐），设置页、CLI、会话与子代理共用同一份配置，已有自定义全部保留。",
+        "数据分析预置升级至 v29：执行前逐图提议 Python/R 语言、支持面板数覆盖，撤下十个过窄预置；另默认注入 PYTHONUTF8=1 修复 Windows 中文 UTF-8 崩溃，并新增提交前自动 typecheck/ESLint/Python 语法护栏。"
+      ]
+    },
     {
       "version": "0.25.0",
       "date": "2026-12-25",
